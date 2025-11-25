@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaCapital Ltd. | Strategic Investment Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F5E8B5;
+            --gold-dark: #B8860B;
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --dark: #1A1A1A;
+            --gray: #444444;
+            --light-gray: #E5E5E5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gold-light);
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: var(--gold-dark);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--gold);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 20px auto 0;
+            color: var(--gray);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .company-details {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--gold);
+        }
+
+        .company-details h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .detail-value {
+            color: var(--gray);
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Investments Section */
+        .investments {
+            background-color: var(--white);
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .investment-card {
+            background-color: var(--off-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .investment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .investment-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .investment-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .investment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .investment-card:hover .investment-image img {
+            transform: scale(1.1);
+        }
+
+        .investment-content {
+            padding: 25px;
+        }
+
+        .investment-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--gold-dark);
+        }
+
+        .investment-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .investment-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+
+        /* Portfolio Companies Section */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .company-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-icon {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .company-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .company-card p {
+            color: var(--gray);
+        }
+
+        /* Performance Section */
+        .performance {
+            background-color: var(--white);
+        }
+
+        .performance-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .performance-stat {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--off-white);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+            transition: transform 0.3s;
+        }
+
+        .performance-stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .performance-stat .stat-value {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .performance-stat .stat-label {
+            font-size: 1rem;
+            color: var(--dark);
+            text-transform: none;
+            font-weight: 500;
+        }
+
+        /* Interactive Chart */
+        .chart-container {
+            background-color: var(--off-white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chart-control {
+            background-color: var(--white);
+            border: 1px solid var(--light-gray);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-control.active {
+            background-color: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .chart {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            background-color: var(--gold);
+            border-radius: 5px 5px 0 0;
+            transition: height 1s ease;
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -30px;
+            text-align: center;
+            width: 40px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            background-color: var(--gold-light);
+            color: var(--gold-dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links li a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Java<span>Capital</span></a>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#investments">Investments</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#performance">Performance</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Strategic Investments. Exceptional Returns.</h1>
+                <p>JavaCapital Ltd., founded by Bhav Radia, specializes in identifying and nurturing high-potential ventures across technology, real estate, and emerging markets.</p>
+                <a href="#contact" class="btn">Schedule a Consultation</a>
+                <a href="#portfolio" class="btn btn-outline">View Our Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About JavaCapital Ltd.</h2>
+                <p>A premier investment management firm founded by Bhav Radia, specializing in strategic capital allocation and value creation.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Visionary Investment Strategy</h3>
+                    <p>JavaCapital Ltd. was established in 2015 with a singular vision: to identify and invest in transformative businesses with significant growth potential. Under Bhav Radia's leadership, we've built a reputation for strategic foresight and exceptional returns.</p>
+                    <p>Our approach combines deep market analysis with hands-on portfolio management, ensuring our investments not only grow but thrive in competitive landscapes.</p>
+                    <p>With a focus on technology innovation, sustainable real estate, and emerging markets, JavaCapital has consistently outperformed industry benchmarks while maintaining a disciplined risk management framework.</p>
+                    
+                    <div class="company-details">
+                        <h4>Company Details</h4>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Company Number:</span>
+                                <span class="detail-value">11318973</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Incorporation Date:</span>
+                                <span class="detail-value">29 May 2018</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status:</span>
+                                <span class="detail-value">Active</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Company Type:</span>
+                                <span class="detail-value">Private Limited Company</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Registered Address:</span>
+                                <span class="detail-value">71-75 Shelton Street, London, WC2H 9JQ</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">SIC Code:</span>
+                                <span class="detail-value">64999 - Financial intermediation not elsewhere classified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="JavaCapital Office">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investments Section -->
+    <section class="section investments" id="investments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Strategic Investments</h2>
+                <p>Our carefully curated investment portfolio spans multiple high-growth sectors and geographies.</p>
+            </div>
+            <div class="investment-grid">
+                <div class="investment-card fade-in">
+                    <div class="investment-badge">Technology</div>
+                    <div class="investment-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Tech Investment">
+                    </div>
+                    <div class="investment-content">
+                        <h3>NexGen AI Solutions</h3>
+                        <p>Leading artificial intelligence platform revolutionizing enterprise automation with proprietary machine learning algorithms.</p>
+                        <div class="investment-stats">
+                            <div class="stat">
+                                <div class="stat-value">$35M</div>
+                                <div class="stat-label">Investment</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5.2x</div>
+                                <div class="stat-label">ROI</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2019</div>
+                                <div class="stat-label">Acquired</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-badge">Real Estate</div>
+                    <div class="investment-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Real Estate Investment">
+                    </div>
+                    <div class="investment-content">
+                        <h3>Urban Luxury Developments</h3>
+                        <p>Premium mixed-use developments in high-growth urban centers, focusing on sustainable design and luxury amenities.</p>
+                        <div class="investment-stats">
+                            <div class="stat">
+                                <div class="stat-value">$120M</div>
+                                <div class="stat-label">Portfolio</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">28%</div>
+                                <div class="stat-label">Annual Growth</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Properties</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="investment-card fade-in">
+                    <div class="investment-badge">Renewable Energy</div>
+                    <div class="investment-image">
+                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Energy Investment">
+                    </div>
+                    <div class="investment-content">
+                        <h3>Solar Dynamics International</h3>
+                        <p>Next-generation solar technology company with proprietary panel efficiency improvements and smart grid integration.</p>
+                        <div class="investment-stats">
+                            <div class="stat">
+                                <div class="stat-value">$55M</div>
+                                <div class="stat-label">Funding</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">22%</div>
+                                <div class="stat-label">Market Share</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2021</div>
+                                <div class="stat-label">Founded</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Companies Section -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio Companies</h2>
+                <p>JavaCapital's diverse investment portfolio spans multiple industries and geographies.</p>
+            </div>
+            <div class="companies-grid">
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Circle Residential</h3>
+                    <p>Luxury residential development company specializing in premium properties in prime London locations.</p>
+                </div>
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>TechVentures Ltd.</h3>
+                    <p>Early-stage technology investment firm focusing on SaaS, FinTech, and AI startups.</p>
+                </div>
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Grandeur Hotels</h3>
+                    <p>Boutique hotel chain with properties in London, Dubai, and Singapore.</p>
+                </div>
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Alpha Capital Partners</h3>
+                    <p>Private equity firm specializing in growth-stage companies in emerging markets.</p>
+                </div>
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>EcoInnovate Solutions</h3>
+                    <p>Sustainable technology company developing green energy solutions.</p>
+                </div>
+                <div class="company-card fade-in">
+                    <div class="company-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>LogiChain Global</h3>
+                    <p>Supply chain optimization company using blockchain technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Section -->
+    <section class="section performance" id="performance">
+        <div class="container">
+            <div class="section-title">
+                <h2>Performance Metrics</h2>
+                <p>Consistent outperformance across market cycles through disciplined investment strategy.</p>
+            </div>
+            <div class="performance-stats">
+                <div class="performance-stat fade-in">
+                    <div class="stat-value">$850M+</div>
+                    <div class="stat-label">Assets Under Management</div>
+                </div>
+                <div class="performance-stat fade-in">
+                    <div class="stat-value">24.7%</div>
+                    <div class="stat-label">Average Annual Return</div>
+                </div>
+                <div class="performance-stat fade-in">
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Portfolio Companies</div>
+                </div>
+                <div class="performance-stat fade-in">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Countries of Operation</div>
+                </div>
+            </div>
+
+            <div class="chart-container fade-in">
+                <div class="chart-header">
+                    <h3>Portfolio Growth Over Time</h3>
+                    <div class="chart-controls">
+                        <div class="chart-control active" data-period="5y">5 Years</div>
+                        <div class="chart-control" data-period="3y">3 Years</div>
+                        <div class="chart-control" data-period="1y">1 Year</div>
+                    </div>
+                </div>
+                <div class="chart" id="performance-chart">
+                    <!-- Chart bars will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team to discuss investment opportunities.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Registered Office</h3>
+                            <p>71-75 Shelton Street<br>London, WC2H 9JQ<br>United Kingdom</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+44 (0)20 7123 4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@javacapital.co.uk</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Business Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM GMT</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>JavaCapital Ltd.</h3>
+                    <p>Strategic investment management firm specializing in high-growth opportunities across multiple sectors.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#investments">Investments</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Investment Management</a></li>
+                        <li><a href="#">Private Equity</a></li>
+                        <li><a href="#">Portfolio Strategy</a></li>
+                        <li><a href="#">Wealth Management</a></li>
+                        <li><a href="#">Strategic Advisory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 JavaCapital Ltd. (Company No: 11318973). All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                document.querySelector('header').style.background = 'rgba(255, 255, 255, 0.95)';
+                document.querySelector('header').style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                document.querySelector('header').style.background = 'var(--white)';
+                document.querySelector('header').style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // Performance Chart
+        const chartData = {
+            '5y': [120, 180, 240, 320, 420, 550, 720, 850],
+            '3y': [320, 420, 550, 720, 850],
+            '1y': [720, 780, 820, 850]
+        };
+
+        const chartLabels = {
+            '5y': ['2018', '2019', '2020', '2021', '2022', '2023'],
+            '3y': ['2020', '2021', '2022', '2023'],
+            '1y': ['Q1 2023', 'Q2 2023', 'Q3 2023', 'Q4 2023']
+        };
+
+        function createChart(period) {
+            const chart = document.getElementById('performance-chart');
+            chart.innerHTML = '';
+            
+            const data = chartData[period];
+            const labels = chartLabels[period];
+            const maxValue = Math.max(...data);
+            
+            data.forEach((value, index) => {
+                const barHeight = (value / maxValue) * 250;
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${barHeight}px`;
+                bar.style.left = `${(index * 80) + 40}px`;
+                
+                const label = document.createElement('div');
+                label.className = 'chart-label';
+                label.textContent = labels[index];
+                label.style.left = `${(index * 80) + 40}px`;
+                
+                chart.appendChild(bar);
+                chart.appendChild(label);
+                
+                // Animate the bars
+                setTimeout(() => {
+                    bar.style.height = `${barHeight}px`;
+                }, 100 * index);
+            });
+        }
+
+        // Initialize chart with 5y data
+        createChart('5y');
+
+        // Chart controls
+        document.querySelectorAll('.chart-control').forEach(control => {
+            control.addEventListener('click', function() {
+                document.querySelectorAll('.chart-control').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                createChart(this.getAttribute('data-period'));
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will get back to you shortly.');
+            this.reset();
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            fadeInObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
